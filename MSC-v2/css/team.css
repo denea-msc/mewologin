@@ -118,3 +118,19 @@
   .msc-team-member { transition: none; }
 }
 
+
+/* Shuffle swaps people; the collage slots retain their geometry. */
+.msc-team-controls { display: flex; justify-content: center; margin-top: 16px; }
+.msc-team-shuffle {
+  padding: 7px 14px;
+  border: 1px solid var(--border-gray, #E9E9E9);
+  border-radius: 8px;
+  background: var(--light-gray);
+  color: var(--black);
+  font: 500 14px / 20px 'Lato', sans-serif;
+  cursor: pointer;
+}
+.msc-team-shuffle:hover { background: var(--border-gray, #E9E9E9); }
+.msc-team-shuffle:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.msc-team-shuffle:disabled { cursor: wait; }
+.msc-team-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

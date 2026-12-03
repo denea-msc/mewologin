@@ -16,7 +16,10 @@
   let inputMode = 'keyboard';
   let panelLeaveTimer = 0;
 
-  const members = config.members.map((data, index) => {
+  const peopleById = new Map(config.members.map(person => [person.id, person]));
+  const members = config.slots.map((slot, index) => {
+    const person = peopleById.get(slot.memberId);
+    const data = { ...person, ...slot, id: person.id };
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'msc-team-member';
@@ -78,6 +81,55 @@
     });
     button.addEventListener('click', () => show(member));
     return member;
+  });
+
+  const shuffle = document.getElementById('mscTeamShuffle');
+  const status = document.getElementById('mscTeamStatus');
+  // Identity and portrait treatment travel together; geometry belongs to the slot.
+  const people = config.members.map(({ id, name, description, location, image, hoverImage, crop, flip }) =>
+    ({ id, name, description, location, image, hoverImage, crop, flip }));
+  const slots = members.map(({ data }) => ({
+    x: data.x, y: data.y, width: data.width, height: data.height,
+    layer: data.layer, row: data.row, radius: data.radius
+  }));
+  members.forEach((member, index) => { member.button.dataset.slot = String(index); });
+  shuffle?.addEventListener('click', async () => {
+    if (shuffle.disabled || members.length < 2) return;
+    shuffle.disabled = true;
+    try {
+      // Decode before swapping so both states are ready without flashing.
+      await Promise.all(members.flatMap(({ normal, hover }) => [normal.decode(), hover.decode()]));
+      const next = [...people];
+      for (let i = next.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [next[i], next[j]] = [next[j], next[i]];
+      }
+      if (next.every((person, index) => person.id === members[index].data.id)) next.push(next.shift());
+      hide();
+      members.forEach((member, index) => {
+        const person = next[index];
+        member.data = { ...person, ...slots[index] };
+        member.button.dataset.member = person.id;
+        member.button.dataset.flip = String(Boolean(person.flip));
+        member.button.setAttribute('aria-label', person.name);
+        const cached = window.MSC_TEAM_MASKS?.[person.image];
+        member.mask = cached ? { width: cached.width, height: cached.height,
+          bits: Uint8Array.from(atob(cached.bits), char => char.charCodeAt(0)) } : null;
+        for (const image of [member.normal, member.hover]) {
+          image.removeAttribute('style');
+          if (person.crop) {
+            image.style.cssText = `left:${person.crop.x * 100}%;top:${person.crop.y * 100}%;width:${person.crop.width * 100}%;height:${person.crop.height * 100}%;object-fit:fill;`;
+          }
+        }
+        member.normal.src = person.image;
+        member.hover.src = person.hoverImage || person.image;
+      });
+      if (status) status.textContent = 'Team positions shuffled.';
+    } catch {
+      if (status) status.textContent = 'Images are still loading. Please try again.';
+    } finally {
+      shuffle.disabled = false;
+    }
   });
 
   const frontToBack = [...members].sort((a, b) =>

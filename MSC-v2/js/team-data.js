@@ -1,8 +1,7 @@
-// Exact updated Figma node 1307:57 geometry and back-to-front order.
-// Page origin (231, 9481); local Team images are used unchanged.
+// Figma node 1405:49. People are separate from fixed position/size/layer slots.
 window.MSC_TEAM = {
-  "width": 1569,
-  "height": 740,
+  "width": 1549,
+  "height": 789.012,
   "members": [
     {
       "id": "t10",
@@ -10,13 +9,31 @@ window.MSC_TEAM = {
       "description": "Software Developer. Lee, a former Paratrooper, keeps our code fast enough to check in millions of your members.",
       "location": "",
       "image": "assets/team/t10.png",
-      "hoverImage": "assets/team/t10h.png",
-      "x": 810,
-      "y": 34,
-      "width": 260,
-      "height": 332,
-      "layer": 0,
-      "row": "back"
+      "hoverImage": "assets/team/t10h.png"
+    },
+    {
+      "id": "t0",
+      "name": "Eric Andersen",
+      "description": "A senior center volunteer for over a decade, Eric leads the software development and loves seeing the latest tech being used at centers.",
+      "location": "Cambridge, MA",
+      "image": "assets/team/t0.png",
+      "hoverImage": "assets/team/t0h.png"
+    },
+    {
+      "id": "t14",
+      "name": "Penny",
+      "description": "",
+      "location": "",
+      "image": "assets/team/t14.png",
+      "hoverImage": "assets/team/t14h.png"
+    },
+    {
+      "id": "t15",
+      "name": "Bryan",
+      "description": "Rides Master.",
+      "location": "",
+      "image": "assets/team/t15.png",
+      "hoverImage": "assets/team/t15h.png"
     },
     {
       "id": "t6",
@@ -24,27 +41,23 @@ window.MSC_TEAM = {
       "description": "Tech Support. Following a theme within the support team, Al helps you solve any problems with soothing vocal tones. He’s also really good at showing you shortcuts and tricks.",
       "location": "Seattle, WA",
       "image": "assets/team/t6.png",
-      "hoverImage": "assets/team/t6h.png",
-      "x": 1104,
-      "y": 16,
-      "width": 208,
-      "height": 263,
-      "layer": 1,
-      "row": "back"
+      "hoverImage": "assets/team/t6h.png"
     },
     {
-      "id": "t16",
-      "name": "Billy",
+      "id": "t12",
+      "name": "Randy",
+      "description": "Master Coder.",
+      "location": "",
+      "image": "assets/team/t12.png",
+      "hoverImage": "assets/team/t12h.png"
+    },
+    {
+      "id": "t18",
+      "name": "Denea",
       "description": "",
       "location": "",
-      "image": "assets/team/t16.png",
-      "hoverImage": "assets/team/t16h.png",
-      "x": 1244,
-      "y": 56,
-      "width": 228,
-      "height": 252,
-      "layer": 2,
-      "row": "back"
+      "image": "assets/team/t18.png",
+      "hoverImage": "assets/team/t18h.png"
     },
     {
       "id": "t11",
@@ -52,13 +65,31 @@ window.MSC_TEAM = {
       "description": "Customer Liaison.",
       "location": "",
       "image": "assets/team/t11.png",
-      "hoverImage": "assets/team/t11h.png",
-      "x": 1299,
-      "y": 193,
-      "width": 270,
-      "height": 287,
-      "layer": 3,
-      "row": "back"
+      "hoverImage": "assets/team/t11h.png"
+    },
+    {
+      "id": "t16",
+      "name": "Billy",
+      "description": "",
+      "location": "",
+      "image": "assets/team/t16.png",
+      "hoverImage": "assets/team/t16h.png"
+    },
+    {
+      "id": "t21",
+      "name": "Josh",
+      "description": "",
+      "location": "",
+      "image": "assets/team/t21.png",
+      "hoverImage": "assets/team/t21h.png"
+    },
+    {
+      "id": "t13",
+      "name": "Casey",
+      "description": "Technical Support Manager. Casey keeps the network running. You accidentally deleted half a year of Rides?! Relax, Casey can restore it for you, all while providing blankets and hot cocoa.",
+      "location": "",
+      "image": "assets/team/t13.png",
+      "hoverImage": "assets/team/t13h.png"
     },
     {
       "id": "t17",
@@ -67,12 +98,6 @@ window.MSC_TEAM = {
       "location": "",
       "image": "assets/team/t17.png",
       "hoverImage": "assets/team/t17h.png",
-      "x": 506,
-      "y": 37,
-      "width": 215,
-      "height": 283,
-      "layer": 4,
-      "row": "back",
       "crop": {
         "x": 0,
         "y": 0.0105,
@@ -81,131 +106,18 @@ window.MSC_TEAM = {
       }
     },
     {
-      "id": "t19",
-      "name": "Mat",
-      "description": "",
-      "location": "",
-      "image": "assets/team/t19.png",
-      "hoverImage": "assets/team/t19h.png",
-      "x": 276,
-      "y": 0,
-      "width": 236,
-      "height": 267,
-      "layer": 5,
-      "row": "back"
-    },
-    {
-      "id": "t18",
-      "name": "Denea",
-      "description": "",
-      "location": "",
-      "image": "assets/team/t18.png",
-      "hoverImage": "assets/team/t18h.png",
-      "x": 941,
-      "y": 66,
-      "width": 239,
-      "height": 292,
-      "layer": 6,
-      "row": "back"
-    },
-    {
-      "id": "t0",
-      "name": "Eric Andersen",
-      "description": "A senior center volunteer for over a decade, Eric leads the software development and loves seeing the latest tech being used at centers.",
-      "location": "Cambridge, MA",
-      "image": "assets/team/t0.png",
-      "hoverImage": "assets/team/t0h.png",
-      "x": 656,
-      "y": 66,
-      "width": 241,
-      "height": 271,
-      "layer": 7,
-      "row": "back"
-    },
-    {
-      "id": "t14",
-      "name": "Penny",
-      "description": "",
-      "location": "",
-      "image": "assets/team/t14.png",
-      "hoverImage": "assets/team/t14h.png",
-      "x": 130,
-      "y": 46,
-      "width": 233,
-      "height": 285,
-      "layer": 8,
-      "row": "back"
-    },
-    {
-      "id": "t15",
-      "name": "Bryan",
-      "description": "Rides Master.",
-      "location": "",
-      "image": "assets/team/t15.png",
-      "hoverImage": "assets/team/t15h.png",
-      "x": 0,
-      "y": 141,
-      "width": 239,
-      "height": 290,
-      "layer": 9,
-      "row": "middle"
-    },
-    {
-      "id": "t12",
-      "name": "Randy",
-      "description": "Master Coder.",
-      "location": "",
-      "image": "assets/team/t12.png",
-      "hoverImage": "assets/team/t12h.png",
-      "x": 370,
-      "y": 94,
-      "width": 240,
-      "height": 294,
-      "layer": 10,
-      "row": "middle",
-      "radius": 18
-    },
-    {
-      "id": "t13",
-      "name": "Casey",
-      "description": "Technical Support Manager. Casey keeps the network running. You accidentally deleted half a year of Rides?! Relax, Casey can restore it for you, all while providing blankets and hot cocoa.",
-      "location": "",
-      "image": "assets/team/t13.png",
-      "hoverImage": "assets/team/t13h.png",
-      "x": 196,
-      "y": 189,
-      "width": 271,
-      "height": 331,
-      "layer": 11,
-      "row": "middle"
-    },
-    {
       "id": "t7",
       "name": "Bill",
       "description": "Training & Support. Bill makes sure the system is working in your center the right way, all the time. He solves Hardware and Network problems and talks with your town tech support for you.",
       "location": "Manchester, NH",
       "image": "assets/team/t7.png",
       "hoverImage": "assets/team/t7h.png",
-      "x": 495,
-      "y": 216,
-      "width": 237,
-      "height": 302,
-      "layer": 12,
-      "row": "middle"
-    },
-    {
-      "id": "t9",
-      "name": "Leah",
-      "description": "Design & Support.",
-      "location": "",
-      "image": "assets/team/t9.png",
-      "hoverImage": "assets/team/t9h.png",
-      "x": 773,
-      "y": 214,
-      "width": 276,
-      "height": 328,
-      "layer": 13,
-      "row": "middle"
+      "crop": {
+        "x": 0.0156,
+        "y": 0,
+        "width": 0.9575,
+        "height": 1
+      }
     },
     {
       "id": "t5",
@@ -213,13 +125,31 @@ window.MSC_TEAM = {
       "description": "Design & Support. Ben builds the scaffolding for new features while supporting the myriad of different types of senior centers; all while juggling.",
       "location": "Chicago, IL",
       "image": "assets/team/t5.png",
-      "hoverImage": "assets/team/t5h.png",
-      "x": 1080,
-      "y": 192,
-      "width": 217.906,
-      "height": 295.383,
-      "layer": 14,
-      "row": "middle"
+      "hoverImage": "assets/team/t5h.png"
+    },
+    {
+      "id": "t19",
+      "name": "Mat",
+      "description": "",
+      "location": "",
+      "image": "assets/team/t19.png",
+      "hoverImage": "assets/team/t19h.png"
+    },
+    {
+      "id": "t9",
+      "name": "Leah",
+      "description": "Design & Support.",
+      "location": "",
+      "image": "assets/team/t9.png",
+      "hoverImage": "assets/team/t9h.png"
+    },
+    {
+      "id": "t20",
+      "name": "Frank",
+      "description": "",
+      "location": "",
+      "image": "assets/team/t20.png",
+      "hoverImage": "assets/team/t20h.png"
     },
     {
       "id": "t1",
@@ -227,13 +157,7 @@ window.MSC_TEAM = {
       "description": "Director of Sponsorships. Ann Marie finds local sponsors and partnership opportunities for Senior Centers so their busy Directors can focus on what's really important.",
       "location": "Milwaukee, WI",
       "image": "assets/team/t1.png",
-      "hoverImage": "assets/team/t1h.png",
-      "x": 51,
-      "y": 305,
-      "width": 297.557,
-      "height": 363.943,
-      "layer": 15,
-      "row": "front"
+      "hoverImage": "assets/team/t1h.png"
     },
     {
       "id": "t3",
@@ -241,13 +165,7 @@ window.MSC_TEAM = {
       "description": "Director of Sales. As a former Director at a premiere Intergenerational Center, Jeff can relate. Jeff helps find resources for Centers so you can get our Software quickly and easily.",
       "location": "San Francisco, CA",
       "image": "assets/team/t3.png",
-      "hoverImage": "assets/team/t3h.png",
-      "x": 293,
-      "y": 318,
-      "width": 348.99,
-      "height": 374.966,
-      "layer": 16,
-      "row": "front"
+      "hoverImage": "assets/team/t3h.png"
     },
     {
       "id": "t8",
@@ -255,13 +173,7 @@ window.MSC_TEAM = {
       "description": "",
       "location": "",
       "image": "assets/team/t8.png",
-      "hoverImage": "assets/team/t8h.png",
-      "x": 1172,
-      "y": 325,
-      "width": 287,
-      "height": 328,
-      "layer": 17,
-      "row": "front"
+      "hoverImage": "assets/team/t8h.png"
     },
     {
       "id": "t4",
@@ -270,12 +182,12 @@ window.MSC_TEAM = {
       "location": "Boston, MA",
       "image": "assets/team/t4.png",
       "hoverImage": "assets/team/t4h.png",
-      "x": 898,
-      "y": 320,
-      "width": 320.498,
-      "height": 372.778,
-      "layer": 18,
-      "row": "front"
+      "crop": {
+        "x": -0.0303,
+        "y": 0,
+        "width": 1.0607,
+        "height": 1
+      }
     },
     {
       "id": "t2",
@@ -284,13 +196,209 @@ window.MSC_TEAM = {
       "location": "Boston, MA",
       "image": "assets/team/t2.png",
       "hoverImage": "assets/team/t2h.png",
-      "x": 555,
-      "y": 325,
-      "width": 378,
-      "height": 415,
-      "layer": 19,
-      "row": "front",
       "flip": true
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-1",
+      "memberId": "t10",
+      "x": 787,
+      "y": 0,
+      "width": 281,
+      "height": 344,
+      "layer": 0
+    },
+    {
+      "id": "slot-2",
+      "memberId": "t0",
+      "x": 625,
+      "y": 0,
+      "width": 246,
+      "height": 277,
+      "layer": 1
+    },
+    {
+      "id": "slot-3",
+      "memberId": "t14",
+      "x": 103,
+      "y": 67,
+      "width": 234,
+      "height": 287,
+      "layer": 2
+    },
+    {
+      "id": "slot-4",
+      "memberId": "t15",
+      "x": 0,
+      "y": 170,
+      "width": 239,
+      "height": 290,
+      "layer": 3
+    },
+    {
+      "id": "slot-5",
+      "memberId": "t6",
+      "x": 1123,
+      "y": 60,
+      "width": 217,
+      "height": 274,
+      "layer": 4
+    },
+    {
+      "id": "slot-6",
+      "memberId": "t12",
+      "x": 957,
+      "y": 14,
+      "width": 258,
+      "height": 315,
+      "layer": 5,
+      "radius": 18
+    },
+    {
+      "id": "slot-7",
+      "memberId": "t18",
+      "x": 1258,
+      "y": 79,
+      "width": 242,
+      "height": 296,
+      "layer": 6
+    },
+    {
+      "id": "slot-8",
+      "memberId": "t11",
+      "x": 1302,
+      "y": 243,
+      "width": 247,
+      "height": 263,
+      "layer": 7
+    },
+    {
+      "id": "slot-9",
+      "memberId": "t16",
+      "x": 451,
+      "y": 26,
+      "width": 232,
+      "height": 257,
+      "layer": 8,
+      "radius": 23
+    },
+    {
+      "id": "slot-10",
+      "memberId": "t21",
+      "x": 272,
+      "y": 30,
+      "width": 235,
+      "height": 314,
+      "layer": 9
+    },
+    {
+      "id": "slot-11",
+      "memberId": "t13",
+      "x": 187,
+      "y": 202,
+      "width": 271,
+      "height": 331,
+      "layer": 10
+    },
+    {
+      "id": "slot-12",
+      "memberId": "t17",
+      "x": 365,
+      "y": 197,
+      "width": 254,
+      "height": 333,
+      "layer": 11
+    },
+    {
+      "id": "slot-13",
+      "memberId": "t7",
+      "x": 738,
+      "y": 163,
+      "width": 267,
+      "height": 313,
+      "layer": 12
+    },
+    {
+      "id": "slot-14",
+      "memberId": "t5",
+      "x": 949,
+      "y": 202,
+      "width": 212.983,
+      "height": 288.711,
+      "layer": 13
+    },
+    {
+      "id": "slot-15",
+      "memberId": "t19",
+      "x": 1080,
+      "y": 235,
+      "width": 289,
+      "height": 328,
+      "layer": 14
+    },
+    {
+      "id": "slot-16",
+      "memberId": "t9",
+      "x": 536,
+      "y": 219,
+      "width": 290,
+      "height": 344,
+      "layer": 15
+    },
+    {
+      "id": "slot-17",
+      "memberId": "t20",
+      "x": 0,
+      "y": 386,
+      "width": 249.849,
+      "height": 333.132,
+      "layer": 16
+    },
+    {
+      "id": "slot-18",
+      "memberId": "t1",
+      "x": 197,
+      "y": 402,
+      "width": 279.995,
+      "height": 342.463,
+      "layer": 17
+    },
+    {
+      "id": "slot-19",
+      "memberId": "t3",
+      "x": 404,
+      "y": 403,
+      "width": 356.582,
+      "height": 383.123,
+      "layer": 18
+    },
+    {
+      "id": "slot-20",
+      "memberId": "t8",
+      "x": 1194,
+      "y": 387,
+      "width": 289.717,
+      "height": 331.792,
+      "layer": 19
+    },
+    {
+      "id": "slot-21",
+      "memberId": "t4",
+      "x": 953,
+      "y": 402,
+      "width": 305,
+      "height": 354,
+      "layer": 20
+    },
+    {
+      "id": "slot-22",
+      "memberId": "t2",
+      "x": 674,
+      "y": 391,
+      "width": 362.893,
+      "height": 398.012,
+      "layer": 21
     }
   ]
 };

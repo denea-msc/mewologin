@@ -1,27 +1,16 @@
-# Editing the team collage
+# Team collage
 
-The 20-person layout matches Figma file E0Tt4jHObeBcEhW2xwKv8D, node 1307:57. Its canvas is 1569 Ã— 740 pixels, normalized from Figma page coordinates (231, 9481).
+The initial layout matches Figma node 1405:49, with origin (213, 9518) and a 1549 × 789.012 canvas.
 
-Edit `js/team-data.js` for names, descriptions, locations and geometry. Each member has x/y, width/height, a layer and an optional crop. Higher layer numbers are in front. The configured order matches Figma exactly. Chris (t2) is mirrored.
+Edit `js/team-data.js`:
+- `members` contains each person’s id, name, description, location, default image and hover image. Portrait crop and mirroring travel with the person.
+- `slots` contains each fixed position’s id, initial memberId, x, y, width, height, layer and optional corner radius. Larger layer values appear in front.
+- Add or remove a person and their corresponding slot together. Keep each initial memberId unique.
 
-- Back: t10, t6, t16, t11, t17, t19, t18, t0, t14.
-- Middle: t15, t12, t13, t7, t9, t5.
-- Front: t1, t3, t8, t4, t2.
+The Shuffle button randomly assigns the existing people to these slots. Position, size and stacking remain fixed; both images and the details panel follow the person. Reloading restores the Figma arrangement.
 
-Existing portraits in `assets/team/` are used directly, including the updated transparent T3. Each tN.png has a corresponding tNh.png hover image. Both share the same frame, crop and mirror setting.
+Images are local originals from Downloads/team, with tN.png and tNh.png pairs. Frank is t20 and Josh is t21; their descriptions and locations remain empty because none were provided. Denea is t18 and Mat is t19.
 
-Unspecified biographies and locations remain blank. Hover, keyboard focus or touch reveals the details panel; other portraits receive the existing 10% white tint. `js/team-masks.js` caches alpha hit areas for all 20 default portraits. The masks match the configured image crop so transparent corners do not block members behind them.
+Hover lifts a portrait by 3 screen pixels without enlarging it or changing its layer. Other portraits receive a 10% white tint. Subtle 0.2px edge smoothing remains applied to both portrait states. Details panels use 20px names and 16px body text, with a 320px maximum width and a 6px portrait gap where space permits.
 
-The collage scales to fit smaller screens. Panel name text is 20px and description/location text is 16px.
-
-Current identities: t1 is Ann Marie, t4 is Tina, t16 is Billy and t17 is Benji. Billy and Benji have no biography or location supplied yet.
-
-Denea is t18 and Mat is t19. Their biographies and locations have not been supplied. Active portraits move smoothly upward by 3 screen pixels; they retain their original size and layer. Tooltip placement reserves space for this movement.
-
-
-The detail panel is 320px wide (constrained on small screens), with compact padding and a 6px gap from the portrait when space permits.
-
-
-To verify this update after deployment, confirm a 3px hover lift and the latest t9h.png and t11h.png portraits.
-
-Portraits use a subtle 0.2px edge-softening filter for fine sketch lines at display size; the source PNGs remain unchanged. The same smoothing is retained with the inactive white tint.
+`js/team-masks.js` stores alpha hit masks for all 22 default portraits. Regenerate these when changing default PNGs so transparent corners remain pass-through targets.
