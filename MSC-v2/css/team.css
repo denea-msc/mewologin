@@ -30,7 +30,8 @@
   width: 100%;
   height: 100%;
   max-width: none;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center bottom;
   image-rendering: auto;
   /* Subpixel edge smoothing keeps fine sketch lines from looking brittle. */
   filter: blur(0.2px);

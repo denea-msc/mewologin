@@ -3,7 +3,7 @@
 The initial layout matches Figma node 1405:49, with origin (213, 9518) and a 1549 × 789.012 canvas.
 
 Edit `js/team-data.js`:
-- `members` contains each person’s id, name, description, location, default image and hover image. Portrait crop and mirroring travel with the person.
+- `members` contains each person’s id, name, description, location, default image and hover image. Mirroring travels with the person. Both portrait states use bottom-aligned contain sizing: the complete image fits each slot without cropping or stretching.
 - `slots` contains each fixed position’s id, initial memberId, x, y, width, height, layer and optional corner radius. Larger layer values appear in front.
 - Add or remove a person and their corresponding slot together. Keep each initial memberId unique.
 

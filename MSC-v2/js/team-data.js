@@ -1,4 +1,4 @@
-// Figma node 1405:49. People are separate from fixed position/size/layer slots.
+// Fixed Figma slots; full uncropped portraits fit inside every slot.
 window.MSC_TEAM = {
   "width": 1549,
   "height": 789.012,
@@ -97,13 +97,7 @@ window.MSC_TEAM = {
       "description": "",
       "location": "",
       "image": "assets/team/t17.png",
-      "hoverImage": "assets/team/t17h.png",
-      "crop": {
-        "x": 0,
-        "y": 0.0105,
-        "width": 1,
-        "height": 0.9415
-      }
+      "hoverImage": "assets/team/t17h.png"
     },
     {
       "id": "t7",
@@ -111,13 +105,7 @@ window.MSC_TEAM = {
       "description": "Training & Support. Bill makes sure the system is working in your center the right way, all the time. He solves Hardware and Network problems and talks with your town tech support for you.",
       "location": "Manchester, NH",
       "image": "assets/team/t7.png",
-      "hoverImage": "assets/team/t7h.png",
-      "crop": {
-        "x": 0.0156,
-        "y": 0,
-        "width": 0.9575,
-        "height": 1
-      }
+      "hoverImage": "assets/team/t7h.png"
     },
     {
       "id": "t5",
@@ -181,13 +169,7 @@ window.MSC_TEAM = {
       "description": "Director of Operations. Tina talks the language of Senior Center fiscal budgets, helping Senior Centers find local grants and funding. She's the first person you'll talk to when getting setup.",
       "location": "Boston, MA",
       "image": "assets/team/t4.png",
-      "hoverImage": "assets/team/t4h.png",
-      "crop": {
-        "x": -0.0303,
-        "y": 0,
-        "width": 1.0607,
-        "height": 1
-      }
+      "hoverImage": "assets/team/t4h.png"
     },
     {
       "id": "t2",

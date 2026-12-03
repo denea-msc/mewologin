@@ -38,15 +38,6 @@
     hover.alt = '';
     hover.draggable = false;
     hover.src = data.hoverImage || data.image;
-    if (data.crop) {
-      for (const image of [normal, hover]) {
-        image.style.left = `${data.crop.x * 100}%`;
-        image.style.top = `${data.crop.y * 100}%`;
-        image.style.width = `${data.crop.width * 100}%`;
-        image.style.height = `${data.crop.height * 100}%`;
-        image.style.objectFit = 'fill';
-      }
-    }
     button.append(normal, hover);
     canvas.append(button);
     const member = { data, button, normal, hover, index, mask: null };
@@ -86,8 +77,8 @@
   const shuffle = document.getElementById('mscTeamShuffle');
   const status = document.getElementById('mscTeamStatus');
   // Identity and portrait treatment travel together; geometry belongs to the slot.
-  const people = config.members.map(({ id, name, description, location, image, hoverImage, crop, flip }) =>
-    ({ id, name, description, location, image, hoverImage, crop, flip }));
+  const people = config.members.map(({ id, name, description, location, image, hoverImage, flip }) =>
+    ({ id, name, description, location, image, hoverImage, flip }));
   const slots = members.map(({ data }) => ({
     x: data.x, y: data.y, width: data.width, height: data.height,
     layer: data.layer, row: data.row, radius: data.radius
@@ -117,9 +108,7 @@
           bits: Uint8Array.from(atob(cached.bits), char => char.charCodeAt(0)) } : null;
         for (const image of [member.normal, member.hover]) {
           image.removeAttribute('style');
-          if (person.crop) {
-            image.style.cssText = `left:${person.crop.x * 100}%;top:${person.crop.y * 100}%;width:${person.crop.width * 100}%;height:${person.crop.height * 100}%;object-fit:fill;`;
-          }
+
         }
         member.normal.src = person.image;
         member.hover.src = person.hoverImage || person.image;
@@ -159,16 +148,12 @@
       if (x < 0 || y < 0 || x >= rect.width || y >= rect.height) return false;
       if (member.data.flip) x = rect.width - x;
       if (!member.mask) return x > rect.width * 0.15 && x < rect.width * 0.85 && y > rect.height * 0.08;
-      let sourceX, sourceY;
-      if (member.data.crop) {
-        const crop = member.data.crop;
-        sourceX = (x / rect.width - crop.x) / crop.width;
-        sourceY = (y / rect.height - crop.y) / crop.height;
-      } else {
-        const scale = Math.max(rect.width / member.normal.naturalWidth, rect.height / member.normal.naturalHeight);
-        sourceX = (x + (member.normal.naturalWidth * scale - rect.width) / 2) / (member.normal.naturalWidth * scale);
-        sourceY = (y + (member.normal.naturalHeight * scale - rect.height) / 2) / (member.normal.naturalHeight * scale);
-      }
+      // Invert the same bottom-aligned contain fit used by CSS, excluding letterbox space.
+      const scale = Math.min(rect.width / member.normal.naturalWidth, rect.height / member.normal.naturalHeight);
+      const paintedWidth = member.normal.naturalWidth * scale;
+      const paintedHeight = member.normal.naturalHeight * scale;
+      const sourceX = (x - (rect.width - paintedWidth) / 2) / paintedWidth;
+      const sourceY = (y - (rect.height - paintedHeight)) / paintedHeight;
       if (sourceX < 0 || sourceY < 0 || sourceX >= 1 || sourceY >= 1) return false;
       const mx = Math.min(member.mask.width - 1, Math.floor(sourceX * member.mask.width));
       const my = Math.min(member.mask.height - 1, Math.floor(sourceY * member.mask.height));
