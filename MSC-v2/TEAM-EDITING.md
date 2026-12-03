@@ -1,10 +1,10 @@
 # Team collage
 
-The initial layout matches Figma node 1405:49, with origin (213, 9518) and a 1549 × 789.012 canvas.
+The initial layout matches Figma node 1405:49, with origin (213, 9518) and a 1549 Ã— 789.012 canvas.
 
 Edit `js/team-data.js`:
-- `members` contains each person’s id, name, description, location, default image and hover image. Portrait crop and mirroring travel with the person.
-- `slots` contains each fixed position’s id, initial memberId, x, y, width, height, layer and optional corner radius. Larger layer values appear in front.
+- `members` contains each personâ€™s id, name, description, location, default image and hover image. Portrait crop and mirroring travel with the person.
+- `slots` contains each fixed positionâ€™s id, initial memberId, x, y, width, height, layer and optional corner radius. Larger layer values appear in front.
 - Add or remove a person and their corresponding slot together. Keep each initial memberId unique.
 
 The Shuffle button randomly assigns the existing people to these slots. Position, size and stacking remain fixed; both images and the details panel follow the person. Reloading restores the Figma arrangement.
