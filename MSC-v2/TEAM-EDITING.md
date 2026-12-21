@@ -17,7 +17,7 @@ Hover lifts a portrait by 3 screen pixels without enlarging it or changing its l
 
 ## Bowling
 
-Bowling opens the collage at 101.2% scale with a bottom-centered ball. The ball and its prompt both start the six-frame curved roll. About 75% of the team (17 of 22) run to their nearest side in one second; the remaining neighbouring people tip backward one by one as the ball reaches them, then settle visibly flat on the ground. Roll again resets the round; Exit bowling or Escape restores the regular collage and Shuffle.
+Bowling opens the collage at 101.2% scale with a bottom-centered ball. The ball and its prompt both start the six-frame curved roll. About 75% of the team (17 of 22) run to their nearest side in one second; the remaining neighbouring people topple together in a brief chain reaction when the ball reaches the cluster center, then settle visibly flat on the ground. Roll again resets the round; Exit bowling or Escape restores the regular collage and Shuffle.
 
 In `js/team-data.js`, `bowling.escapeRatio` controls the proportion who run away. Leave `bowling.hitIds` as `[]` for a random cluster of neighbouring portraits each round. To choose exactly who gets hit, set it to member IDs such as `["t0", "t20"]`. This uses identities, so it also works after shuffling.
 
@@ -25,6 +25,6 @@ The six original images are `assets/bowling/ball-1.png` through `ball-6.png`. Th
 
 Bowling proportions follow the supplied reference: the visible ball is roughly 19% of the team width, with an approach gap around 17%. The play area scales to fit the viewport; mobile keeps enough room for the roll prompt.
 
-The roll lasts 2.7 seconds, follows a smooth sampled curve through each remaining portrait, and crossfades the six supplied frames. Default remaining pins are selected randomly from the tightest neighbourhoods in the current shuffled layout; each group stays within 15% of the smallest available cluster diameter. Each fall begins at its own physical contact point. Bowling portraits are another 15% larger than the previous 88% presentation (now 101.2%); the ball retains its previous size.
+The roll lasts 2.7 seconds, uses the original six-step curved hook aimed at the bounding center of the remaining group, and crossfades the six supplied frames. Default remaining pins are selected randomly from the tightest neighbourhoods in the current shuffled layout; each group stays within 15% of the smallest available cluster diameter. Falls begin only at group impact, staggered by 20ms each (80ms across five people). Bowling portraits are another 15% larger than the previous 88% presentation (now 101.2%); the ball retains its previous size.
 
-The roll prompt sits 15px lower than before and gently bobs upward by 4px over a 1.8-second loop. Reduced-motion settings disable this hint animation. The approach area adapts to viewport height to keep the enlarged team and ball usable.
+The roll prompt sits 15px lower than before and bounces upward by 7px with a slight wobble over a lively 1.2-second loop. Reduced-motion settings disable this hint animation. The approach area adapts to viewport height to keep the enlarged team and ball usable.

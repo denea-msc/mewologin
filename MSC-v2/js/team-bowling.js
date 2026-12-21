@@ -188,7 +188,7 @@
     return compact[Math.floor(Math.random() * compact.length)].group.map(item => item.portrait);
   }
 
-  function fall(portrait, index) {
+  function fall(portrait, index, delay = 0) {
     portrait.dataset.bowlingRole = 'fallen';
     const mirror = portrait.dataset.flip === 'true' ? 'scaleX(-1)' : 'scaleX(1)';
     const lean = index % 2 ? 5 : -5;
@@ -197,46 +197,27 @@
       { transform: `perspective(700px) rotateX(-12deg) rotateZ(${lean / 2}deg) scaleY(1) ${mirror}`, opacity: 1, offset: .18 },
       { transform: `perspective(700px) rotateX(83deg) rotateZ(${lean}deg) scaleY(.65) ${mirror}`, opacity: 1, offset: .8 },
       { transform: `perspective(700px) rotateX(78deg) rotateZ(${lean}deg) scaleY(.65) ${mirror}`, opacity: 1, offset: 1 }
-    ], { duration: reducedMotion.matches ? 100 : 720, easing: 'ease-out', fill: 'forwards' });
+    ], { duration: reducedMotion.matches ? 100 : 720, delay: reducedMotion.matches ? 0 : delay, easing: 'ease-out', fill: 'forwards' });
   }
 
   function makeRollPath(start, pins, bounds) {
-    const targets = pins.map(portrait => {
-      const rect = portrait.getBoundingClientRect();
-      return { portrait, x: rect.left + rect.width / 2 - start.x,
-        y: rect.top + rect.height * .65 - start.y };
-    }).sort((a, b) => b.y - a.y);
-    const first = targets[0];
-    const hook = Math.min(65, bounds.width * .08);
-    const points = [{ x: 0, y: 0 },
-      { x: first.x * .25 + hook, y: first.y * .4 },
-      { x: first.x * .75 + hook * .4, y: first.y * .8 }, ...targets];
-    const samples = [{ x: 0, y: 0, distance: 0 }];
-    const impacts = [];
-    let distance = 0;
-    // A sampled Catmull-Rom spline gives a continuous curved roll through each pin.
-    for (let segment = 0; segment < points.length - 1; segment++) {
-      const a = points[Math.max(0, segment - 1)], b = points[segment];
-      const c = points[segment + 1], d = points[Math.min(points.length - 1, segment + 2)];
-      for (let step = 1; step <= 16; step++) {
-        const t = step / 16;
-        const spline = key => .5 * (2 * b[key] + (-a[key] + c[key]) * t +
-          (2 * a[key] - 5 * b[key] + 4 * c[key] - d[key]) * t * t +
-          (-a[key] + 3 * b[key] - 3 * c[key] + d[key]) * t * t * t);
-        const x = spline('x'), y = spline('y'), previous = samples[samples.length - 1];
-        // Slow slightly within the cluster so individual contacts remain readable.
-        distance += Math.max(.1, Math.hypot(x - previous.x, y - previous.y)) + (segment >= 2 ? 4 : 0);
-        samples.push({ x, y, distance });
-      }
-      if (segment >= 2) impacts.push({ portrait: targets[segment - 2].portrait, distance });
-    }
-    return {
-      keyframes: samples.map(sample => ({
-        transform: `translate(${sample.x}px, ${sample.y}px) scale(${1 - .66 * sample.distance / distance})`,
-        offset: sample.distance / distance
-      })),
-      impacts: impacts.map(impact => ({ portrait: impact.portrait, offset: impact.distance / distance }))
+    const rects = pins.map(portrait => portrait.getBoundingClientRect());
+    const center = {
+      x: (Math.min(...rects.map(rect => rect.left)) + Math.max(...rects.map(rect => rect.right))) / 2,
+      y: (Math.min(...rects.map(rect => rect.top)) + Math.max(...rects.map(rect => rect.bottom))) / 2
     };
+    const endX = center.x - start.x;
+    const endY = center.y - start.y;
+    const hook = Math.min(70, bounds.width * .1);
+    // Original six-step hook, aimed once at the center of the remaining group.
+    const points = [
+      [0, 0, 1], [endX * .1 + hook * .45, endY * .2, .88],
+      [endX * .3 + hook, endY * .4, .75], [endX * .55 + hook * .8, endY * .6, .62],
+      [endX * .8 + hook * .35, endY * .8, .48], [endX, endY, .34]
+    ];
+    return { center, keyframes: points.map(([x, y, scale], index) => ({
+      transform: `translate(${x}px, ${y}px) scale(${scale})`, offset: index / 5
+    })) };
   }
 
   async function roll() {
@@ -255,14 +236,6 @@
     const startY = ballBounds.top + ballBounds.height / 2;
     const path = makeRollPath({ x: startX, y: startY }, pins, bounds);
     const duration = reducedMotion.matches ? 250 : 2700;
-    const hits = [];
-    let nextImpact = 0;
-    function hitReachedPins(progress) {
-      while (nextImpact < path.impacts.length && progress >= path.impacts[nextImpact].offset) {
-        hits.push(fall(path.impacts[nextImpact].portrait, nextImpact));
-        nextImpact++;
-      }
-    }
     all.forEach((portrait, index) => {
       portrait.dataset.bowlingRole = pinSet.has(portrait) ? 'pin' : 'escape';
       if (pinSet.has(portrait)) return;
@@ -279,7 +252,6 @@
       if (generation !== current) return;
       const progress = Math.min(1, Number(motion.currentTime || 0) / duration);
       showFrame(Math.min(5, Math.floor(progress * 6)));
-      hitReachedPins(progress);
       if (progress < 1) frameRequest = requestAnimationFrame(updateFrame);
     }
     frameRequest = requestAnimationFrame(updateFrame);
@@ -289,7 +261,16 @@
       if (generation !== current) return;
       cancelAnimationFrame(frameRequest);
       showFrame(5);
-      hitReachedPins(1);
+      // Contact produces a short chain reaction, not a route between individual faces.
+      const orderedPins = [...pins].sort((a, b) => {
+        const distance = portrait => {
+          const rect = portrait.getBoundingClientRect();
+          return Math.hypot(rect.left + rect.width / 2 - path.center.x,
+            rect.top + rect.height / 2 - path.center.y);
+        };
+        return distance(a) - distance(b);
+      });
+      const hits = orderedPins.map((portrait, index) => fall(portrait, index, index * 20));
       await Promise.all(hits.map(animation => animation.finished));
       if (generation !== current) return;
       ball.hidden = true;
