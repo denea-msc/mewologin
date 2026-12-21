@@ -25,7 +25,7 @@ The six original images are `assets/team/bowling/ball-1.png` through `ball-6.png
 
 Bowling proportions follow the supplied reference: the visible ball is roughly 19% of the team width, with an approach gap around 17%. The play area scales to fit the viewport; mobile keeps enough room for the roll prompt.
 
-The roll lasts 6.65 seconds, uses the original six-step curved hook aimed at the bounding center of the remaining group, and crossfades the six supplied frames. Default remaining pins are selected randomly from the tightest neighbourhoods in the current shuffled layout; each group stays within 15% of the smallest available cluster diameter. Falls begin only at group impact, staggered by 20ms each (80ms across five people). Bowling portraits are another 15% larger than the previous 88% presentation (now 101.2%); the ball retains its previous size.
+The roll lasts about 6.05 seconds, uses the original six-step curved hook aimed at the bounding center of the remaining group, and crossfades the six supplied frames. Default remaining pins are selected randomly from the tightest neighbourhoods in the current shuffled layout; each group stays within 15% of the smallest available cluster diameter. Falls begin only at group impact, staggered by 20ms each (80ms across five people). Bowling portraits are another 15% larger than the previous 88% presentation (now 101.2%); the ball retains its previous size.
 
 The roll prompt sits 15px lower than before and bounces upward by 10px with a slight wobble over a lively 1.1-second loop. Reduced-motion settings disable this hint animation. The approach area adapts to viewport height to keep the enlarged team and ball usable.
 
@@ -42,6 +42,8 @@ Normal timing from clicking Roll:
 - 3.5s: the random late runner changes to S and holds for 1.5 seconds.
 - 5–6s: the late runner fades sideways over one second.
 - 6s: every runner is gone; the hit group changes to S immediately.
-- 6.65s: the unchanged six-step hook reaches the cluster center. S remains visible through the flat fall.
+- 6.05s: the unchanged six-step hook reaches the cluster center. S remains visible through the flat fall.
 
 Replay and Exit restore default portrait states. Reduced-motion mode shortens these intervals proportionally. Ball frames are nested inside `assets/team/bowling`; the former sibling `assets/bowling` directory is removed.
+
+The late runner is randomly selected from the three escapees nearest the hit cluster center. The Bowling button shows a loading spinner while the game images decode.

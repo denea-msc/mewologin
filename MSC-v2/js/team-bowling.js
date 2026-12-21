@@ -142,7 +142,7 @@
     const current = ++generation;
     setState('loading');
     toggle.setAttribute('aria-busy', 'true');
-    toggle.textContent = 'Exit bowling';
+    toggle.textContent = 'Loading bowling…';
     toggle.setAttribute('aria-pressed', 'true');
     canvas.dataset.bowling = 'true';
     canvas.dispatchEvent(new Event('msc:bowling'));
@@ -160,6 +160,7 @@
       await Promise.all([loading, prepareReactions()]);
       if (generation !== current) return;
       toggle.removeAttribute('aria-busy');
+      toggle.textContent = 'Exit bowling';
       resetRound();
       measure();
       lane.hidden = false;
@@ -264,14 +265,20 @@
     const startY = ballBounds.top + ballBounds.height / 2;
     const path = makeRollPath({ x: startX, y: startY }, pins, bounds);
     const escapees = all.filter(portrait => !pinSet.has(portrait));
-    const lateRunner = escapees[Math.floor(Math.random() * escapees.length)];
+    // Keep the last runner beside the pins, randomizing among the closest neighbours.
+    const nearby = escapees.map(portrait => {
+      const rect = portrait.getBoundingClientRect();
+      return { portrait, distance: Math.hypot(rect.left + rect.width / 2 - path.center.x,
+        rect.top + rect.height / 2 - path.center.y) };
+    }).sort((a, b) => a.distance - b.distance).slice(0, 3);
+    const lateRunner = nearby[Math.floor(Math.random() * nearby.length)]?.portrait;
     const firstRunAt = 2500;
     const earlyGoneAt = escapees.length > 1 ? firstRunAt + 1000 : 0;
     const lateStartsAt = earlyGoneAt + 1500;
     const allGoneAt = lateRunner ? lateStartsAt + 1000 : 0;
     const pinsReactAt = allGoneAt;
     const timeScale = reducedMotion.matches ? .1 : 1;
-    const duration = Math.max(4000, pinsReactAt + 650) * timeScale;
+    const duration = Math.max(4000, pinsReactAt + 650) / 1.1 * timeScale;
     function updateReactions(elapsed) {
       escapees.forEach(portrait => {
         if (portrait !== lateRunner || elapsed >= earlyGoneAt) react(portrait);
