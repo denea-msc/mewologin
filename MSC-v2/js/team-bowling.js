@@ -21,7 +21,7 @@
     image.alt = '';
     image.draggable = false;
     image.dataset.frame = String(index + 1);
-    image.hidden = index !== 0;
+    image.classList.toggle('is-current', index === 0);
     ball.append(image);
     return image;
   });
@@ -59,7 +59,7 @@
     return animation;
   }
   function showFrame(index) {
-    frames.forEach((image, current) => { image.hidden = current !== index; });
+    frames.forEach((image, current) => { image.classList.toggle('is-current', current === index); });
   }
   function measure() {
     if (state !== 'off') {
@@ -73,7 +73,7 @@
       const visibleWidth = canvas.offsetWidth * .8;
       stage.style.setProperty('--bowling-ball-size', `${visibleWidth * .21}px`);
       stage.style.setProperty('--bowling-lane-height', `${visibleWidth * .375}px`);
-      stage.style.setProperty('--bowling-shrink-gap', `${canvas.offsetHeight * .2}px`);
+      stage.style.setProperty('--bowling-shrink-gap', `${canvas.offsetHeight * .12}px`);
     }
   }
   new ResizeObserver(measure).observe(canvas);
@@ -144,7 +144,7 @@
       const entrance = animate(ball, [{ opacity: 0, translate: '0 28px' }, { opacity: 1, translate: '0 0' }],
         { duration: reducedMotion.matches ? 1 : 600, easing: 'ease-out' });
       const controls = stage.querySelector('.msc-team-controls');
-      const playHeight = canvas.offsetHeight * .8 + lane.offsetHeight + (controls?.offsetHeight || 0) + 16;
+      const playHeight = canvas.offsetHeight * .88 + lane.offsetHeight + (controls?.offsetHeight || 0) + 16;
       const topGap = Math.max(90, innerHeight - playHeight - 40);
       window.scrollTo({ top: canvas.getBoundingClientRect().top + scrollY - topGap,
         behavior: reducedMotion.matches ? 'instant' : 'smooth' });
@@ -161,22 +161,76 @@
     }
   }
 
-  function randomOrder(values) {
-    const result = [...values];
-    for (let i = result.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [result[i], result[j]] = [result[j], result[i]];
-    }
-    return result;
-  }
   function choosePins() {
     const all = portraits();
     const selected = new Set(Array.isArray(settings.hitIds) ? settings.hitIds : []);
     const specified = all.filter(portrait => selected.has(portrait.dataset.member));
     if (specified.length) return specified;
     const escapeRatio = Math.max(0, Math.min(1, settings.escapeRatio ?? .75));
-    return randomOrder(all).slice(0, Math.max(1, all.length - Math.round(all.length * escapeRatio)));
+    const count = Math.max(1, all.length - Math.round(all.length * escapeRatio));
+    // Choose a random anchor, then its closest neighbours in the current layout.
+    // This follows shuffled positions rather than fixed person IDs.
+    const anchor = all[Math.floor(Math.random() * all.length)].getBoundingClientRect();
+    const centerX = anchor.left + anchor.width / 2;
+    const centerY = anchor.top + anchor.height * .65;
+    return all.map(portrait => {
+      const rect = portrait.getBoundingClientRect();
+      return { portrait, distance: Math.hypot(rect.left + rect.width / 2 - centerX,
+        rect.top + rect.height * .65 - centerY) };
+    }).sort((a, b) => a.distance - b.distance).slice(0, count).map(item => item.portrait);
   }
+
+  function fall(portrait, index) {
+    portrait.dataset.bowlingRole = 'fallen';
+    const mirror = portrait.dataset.flip === 'true' ? 'scaleX(-1)' : 'scaleX(1)';
+    const lean = index % 2 ? 5 : -5;
+    return animate(portrait, [
+      { transform: `perspective(700px) rotateX(0deg) rotateZ(0deg) scaleY(1) ${mirror}`, opacity: 1, offset: 0 },
+      { transform: `perspective(700px) rotateX(-12deg) rotateZ(${lean / 2}deg) scaleY(1) ${mirror}`, opacity: 1, offset: .18 },
+      { transform: `perspective(700px) rotateX(83deg) rotateZ(${lean}deg) scaleY(.65) ${mirror}`, opacity: 1, offset: .8 },
+      { transform: `perspective(700px) rotateX(78deg) rotateZ(${lean}deg) scaleY(.65) ${mirror}`, opacity: 1, offset: 1 }
+    ], { duration: reducedMotion.matches ? 100 : 720, easing: 'ease-out', fill: 'forwards' });
+  }
+
+  function makeRollPath(start, pins, bounds) {
+    const targets = pins.map(portrait => {
+      const rect = portrait.getBoundingClientRect();
+      return { portrait, x: rect.left + rect.width / 2 - start.x,
+        y: rect.top + rect.height * .65 - start.y };
+    }).sort((a, b) => b.y - a.y);
+    const first = targets[0];
+    const hook = Math.min(65, bounds.width * .08);
+    const points = [{ x: 0, y: 0 },
+      { x: first.x * .25 + hook, y: first.y * .4 },
+      { x: first.x * .75 + hook * .4, y: first.y * .8 }, ...targets];
+    const samples = [{ x: 0, y: 0, distance: 0 }];
+    const impacts = [];
+    let distance = 0;
+    // A sampled Catmull-Rom spline gives a continuous curved roll through each pin.
+    for (let segment = 0; segment < points.length - 1; segment++) {
+      const a = points[Math.max(0, segment - 1)], b = points[segment];
+      const c = points[segment + 1], d = points[Math.min(points.length - 1, segment + 2)];
+      for (let step = 1; step <= 16; step++) {
+        const t = step / 16;
+        const spline = key => .5 * (2 * b[key] + (-a[key] + c[key]) * t +
+          (2 * a[key] - 5 * b[key] + 4 * c[key] - d[key]) * t * t +
+          (-a[key] + 3 * b[key] - 3 * c[key] + d[key]) * t * t * t);
+        const x = spline('x'), y = spline('y'), previous = samples[samples.length - 1];
+        // Slow slightly within the cluster so individual contacts remain readable.
+        distance += Math.max(.1, Math.hypot(x - previous.x, y - previous.y)) + (segment >= 2 ? 4 : 0);
+        samples.push({ x, y, distance });
+      }
+      if (segment >= 2) impacts.push({ portrait: targets[segment - 2].portrait, distance });
+    }
+    return {
+      keyframes: samples.map(sample => ({
+        transform: `translate(${sample.x}px, ${sample.y}px) scale(${1 - .66 * sample.distance / distance})`,
+        offset: sample.distance / distance
+      })),
+      impacts: impacts.map(impact => ({ portrait: impact.portrait, offset: impact.distance / distance }))
+    };
+  }
+
   async function roll() {
     if (state !== 'ready') return;
     const current = ++generation;
@@ -191,15 +245,16 @@
     const ballBounds = ball.getBoundingClientRect();
     const startX = ballBounds.left + ballBounds.width / 2;
     const startY = ballBounds.top + ballBounds.height / 2;
-    // Aim at an actual remaining portrait, so shuffled rounds still connect.
-    const target = [...pins].sort((a, b) => {
-      const ar = a.getBoundingClientRect(), br = b.getBoundingClientRect();
-      return Math.abs(ar.left + ar.width / 2 - startX) - Math.abs(br.left + br.width / 2 - startX);
-    })[0].getBoundingClientRect();
-    const endX = target.left + target.width / 2 - startX;
-    const endY = target.top + target.height * .55 - startY;
-    const hook = Math.min(70, bounds.width * .1);
-    const duration = reducedMotion.matches ? 180 : 1800;
+    const path = makeRollPath({ x: startX, y: startY }, pins, bounds);
+    const duration = reducedMotion.matches ? 250 : 2700;
+    const hits = [];
+    let nextImpact = 0;
+    function hitReachedPins(progress) {
+      while (nextImpact < path.impacts.length && progress >= path.impacts[nextImpact].offset) {
+        hits.push(fall(path.impacts[nextImpact].portrait, nextImpact));
+        nextImpact++;
+      }
+    }
     all.forEach((portrait, index) => {
       portrait.dataset.bowlingRole = pinSet.has(portrait) ? 'pin' : 'escape';
       if (pinSet.has(portrait)) return;
@@ -211,18 +266,12 @@
       ], { duration: reducedMotion.matches ? 150 : 880, delay: reducedMotion.matches ? 0 : (index % 5) * 24,
         easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
     });
-    const path = [
-      [0, 0, 1], [endX * .1 + hook * .45, endY * .2, .88],
-      [endX * .3 + hook, endY * .4, .75], [endX * .55 + hook * .8, endY * .6, .62],
-      [endX * .8 + hook * .35, endY * .8, .48], [endX, endY, .34]
-    ];
-    const motion = animate(ball, path.map(([x, y, scale], index) => ({
-      transform: `translate(${x}px, ${y}px) scale(${scale})`, offset: index / 5
-    })), { duration, easing: 'linear', fill: 'forwards' });
+    const motion = animate(ball, path.keyframes, { duration, easing: 'linear', fill: 'forwards' });
     function updateFrame() {
       if (generation !== current) return;
       const progress = Math.min(1, Number(motion.currentTime || 0) / duration);
       showFrame(Math.min(5, Math.floor(progress * 6)));
+      hitReachedPins(progress);
       if (progress < 1) frameRequest = requestAnimationFrame(updateFrame);
     }
     frameRequest = requestAnimationFrame(updateFrame);
@@ -232,17 +281,7 @@
       if (generation !== current) return;
       cancelAnimationFrame(frameRequest);
       showFrame(5);
-      const hits = pins.map((portrait, index) => {
-        portrait.dataset.bowlingRole = 'fallen';
-        const mirror = portrait.dataset.flip === 'true' ? 'scaleX(-1)' : 'scaleX(1)';
-        const lean = index % 2 ? 5 : -5;
-        return animate(portrait, [
-          { transform: `perspective(700px) rotateX(0deg) rotateZ(0deg) scaleY(1) ${mirror}`, opacity: 1, offset: 0 },
-          { transform: `perspective(700px) rotateX(-12deg) rotateZ(${lean / 2}deg) scaleY(1) ${mirror}`, opacity: 1, offset: .18 },
-          { transform: `perspective(700px) rotateX(83deg) rotateZ(${lean}deg) scaleY(.65) ${mirror}`, opacity: 1, offset: .8 },
-          { transform: `perspective(700px) rotateX(78deg) rotateZ(${lean}deg) scaleY(.65) ${mirror}`, opacity: 1, offset: 1 }
-        ], { duration: reducedMotion.matches ? 100 : 720, easing: 'ease-out', fill: 'forwards' });
-      });
+      hitReachedPins(1);
       await Promise.all(hits.map(animation => animation.finished));
       if (generation !== current) return;
       ball.hidden = true;
