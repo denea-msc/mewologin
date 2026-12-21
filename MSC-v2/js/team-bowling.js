@@ -265,10 +265,11 @@
     const path = makeRollPath({ x: startX, y: startY }, pins, bounds);
     const escapees = all.filter(portrait => !pinSet.has(portrait));
     const lateRunner = escapees[Math.floor(Math.random() * escapees.length)];
-    const earlyGoneAt = escapees.length > 1 ? 1000 : 0;
-    const lateStartsAt = earlyGoneAt + 250;
+    const firstRunAt = 2500;
+    const earlyGoneAt = escapees.length > 1 ? firstRunAt + 1000 : 0;
+    const lateStartsAt = earlyGoneAt + 1500;
     const allGoneAt = lateRunner ? lateStartsAt + 1000 : 0;
-    const pinsReactAt = allGoneAt + 1000;
+    const pinsReactAt = allGoneAt;
     const timeScale = reducedMotion.matches ? .1 : 1;
     const duration = Math.max(4000, pinsReactAt + 650) * timeScale;
     function updateReactions(elapsed) {
@@ -286,7 +287,7 @@
       animate(portrait, [
         { translate: '0 0', opacity: 1, rotate: '0deg' },
         { translate: `${side * (bounds.width * .65 + rect.width)}px -12px`, opacity: 0, rotate: `${side * 9}deg` }
-      ], { duration: 1000 * timeScale, delay: portrait === lateRunner ? lateStartsAt * timeScale : 0,
+      ], { duration: 1000 * timeScale, delay: (portrait === lateRunner ? lateStartsAt : firstRunAt) * timeScale,
         easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
     });
     const motion = animate(ball, path.keyframes, { duration, easing: 'linear', fill: 'forwards' });
