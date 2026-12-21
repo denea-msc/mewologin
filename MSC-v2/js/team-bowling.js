@@ -72,8 +72,9 @@
       stage.style.setProperty('--bowling-width-limit', `${widthLimit}px`);
       const visibleWidth = canvas.offsetWidth * .8;
       stage.style.setProperty('--bowling-ball-size', `${visibleWidth * .21}px`);
-      stage.style.setProperty('--bowling-lane-height', `${visibleWidth * .375}px`);
-      stage.style.setProperty('--bowling-shrink-gap', `${canvas.offsetHeight * .12}px`);
+      const availableLane = innerHeight - 150 - canvas.offsetHeight * 1.012;
+      stage.style.setProperty('--bowling-lane-height', `${Math.max(160, Math.min(visibleWidth * .375, availableLane))}px`);
+      stage.style.setProperty('--bowling-shrink-gap', `${canvas.offsetHeight * -.012}px`);
     }
   }
   new ResizeObserver(measure).observe(canvas);
@@ -144,7 +145,7 @@
       const entrance = animate(ball, [{ opacity: 0, translate: '0 28px' }, { opacity: 1, translate: '0 0' }],
         { duration: reducedMotion.matches ? 1 : 600, easing: 'ease-out' });
       const controls = stage.querySelector('.msc-team-controls');
-      const playHeight = canvas.offsetHeight * .88 + lane.offsetHeight + (controls?.offsetHeight || 0) + 16;
+      const playHeight = canvas.offsetHeight * 1.012 + lane.offsetHeight + (controls?.offsetHeight || 0) + 16;
       const topGap = Math.max(90, innerHeight - playHeight - 40);
       window.scrollTo({ top: canvas.getBoundingClientRect().top + scrollY - topGap,
         behavior: reducedMotion.matches ? 'instant' : 'smooth' });
@@ -168,16 +169,23 @@
     if (specified.length) return specified;
     const escapeRatio = Math.max(0, Math.min(1, settings.escapeRatio ?? .75));
     const count = Math.max(1, all.length - Math.round(all.length * escapeRatio));
-    // Choose a random anchor, then its closest neighbours in the current layout.
-    // This follows shuffled positions rather than fixed person IDs.
-    const anchor = all[Math.floor(Math.random() * all.length)].getBoundingClientRect();
-    const centerX = anchor.left + anchor.width / 2;
-    const centerY = anchor.top + anchor.height * .65;
-    return all.map(portrait => {
+    // Consider each local neighbourhood, then randomize among the tightest ones.
+    // A distant anchor can no longer leave a loose group spread across the collage.
+    const centers = all.map(portrait => {
       const rect = portrait.getBoundingClientRect();
-      return { portrait, distance: Math.hypot(rect.left + rect.width / 2 - centerX,
-        rect.top + rect.height * .65 - centerY) };
-    }).sort((a, b) => a.distance - b.distance).slice(0, count).map(item => item.portrait);
+      return { portrait, x: rect.left + rect.width / 2, y: rect.top + rect.height * .35 };
+    });
+    const unique = new Map();
+    for (const anchor of centers) {
+      const group = [...centers].sort((a, b) =>
+        Math.hypot(a.x - anchor.x, a.y - anchor.y) - Math.hypot(b.x - anchor.x, b.y - anchor.y)).slice(0, count);
+      const diameter = Math.max(...group.flatMap(a => group.map(b => Math.hypot(a.x - b.x, a.y - b.y))));
+      const key = group.map(item => item.portrait.dataset.member).sort().join(',');
+      unique.set(key, { group, diameter });
+    }
+    const candidates = [...unique.values()].sort((a, b) => a.diameter - b.diameter);
+    const compact = candidates.filter(candidate => candidate.diameter <= candidates[0].diameter * 1.15);
+    return compact[Math.floor(Math.random() * compact.length)].group.map(item => item.portrait);
   }
 
   function fall(portrait, index) {

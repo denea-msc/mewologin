@@ -145,7 +145,7 @@
 .msc-team-section.is-bowling { overflow: clip; }
 .is-bowling .msc-team-stage { width: min(100%, var(--bowling-width-limit, 100%)); }
 .is-bowling .msc-team-composite {
-  transform: scale(.88);
+  transform: scale(1.012);
   margin-bottom: calc(-1 * var(--bowling-shrink-gap, 0px));
 }
 .msc-bowling-lane { position: relative; height: max(160px, var(--bowling-lane-height, 250px)); }
@@ -171,7 +171,7 @@
 .msc-bowling-hint {
   position: absolute;
   left: 50%;
-  bottom: calc(var(--bowling-ball-size, 132px) + 30px);
+  bottom: calc(var(--bowling-ball-size, 132px) + 15px);
   transform: translateX(-50%);
   padding: 8px 12px;
   border: 0;
@@ -179,6 +179,7 @@
   background: var(--black);
   color: white;
   font: 500 14px / 20px 'Lato', sans-serif;
+  animation: msc-bowling-hint-bob 1.8s ease-in-out infinite;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -191,4 +192,12 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .msc-team-composite { transition: none; }
+}
+
+@keyframes msc-bowling-hint-bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .msc-bowling-hint { animation: none; }
 }
