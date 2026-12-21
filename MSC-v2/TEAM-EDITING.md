@@ -17,8 +17,10 @@ Hover lifts a portrait by 3 screen pixels without enlarging it or changing its l
 
 ## Bowling
 
-Bowling opens the collage at 80% scale with a bottom-centered ball. The ball and its prompt both start the six-frame curved roll. About 75% of the team (17 of 22) run to their nearest side in one second; the random remaining people fall at impact. Roll again resets the round; Exit bowling or Escape restores the regular collage and Shuffle.
+Bowling opens the collage at 80% scale with a bottom-centered ball. The ball and its prompt both start the six-frame curved roll. About 75% of the team (17 of 22) run to their nearest side in one second; the random remaining people tip backward and settle visibly flat on the ground at impact. Roll again resets the round; Exit bowling or Escape restores the regular collage and Shuffle.
 
 In `js/team-data.js`, `bowling.escapeRatio` controls the proportion who run away. Leave `bowling.hitIds` as `[]` for a random remaining group each round. To choose exactly who gets hit, set it to member IDs such as `["t0", "t20"]`. This uses identities, so it also works after shuffling.
 
 The six original images are `assets/bowling/ball-1.png` through `ball-6.png`. They load only when Bowling is opened. Motion is shortened when reduced motion is enabled.
+
+Bowling proportions follow the supplied reference: the visible ball is roughly 19% of the team width, with an approach gap around 17%. The play area scales to fit the viewport; mobile keeps enough room for the roll prompt.

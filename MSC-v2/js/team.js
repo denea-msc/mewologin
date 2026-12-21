@@ -125,7 +125,8 @@
     (b.data.layer ?? b.index) - (a.data.layer ?? a.index) || b.index - a.index);
 
   function alignPortraits() {
-    const scale = canvas.getBoundingClientRect().width / config.width;
+    // Layout uses the untransformed slot width; Bowling applies its own visual scale.
+    const scale = canvas.clientWidth / config.width;
     const snap = value => `${Math.round(value * scale * devicePixelRatio) / devicePixelRatio}px`;
     members.forEach(({ data, button }) => {
       button.style.left = snap(data.x);

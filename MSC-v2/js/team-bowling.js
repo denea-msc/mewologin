@@ -63,6 +63,16 @@
   }
   function measure() {
     if (state !== 'off') {
+      // Reference proportions: ball diameter ~19% of the visible team width,
+      // with a clear approach gap of ~17% between the portraits and the ball.
+      const config = window.MSC_TEAM;
+      const canvasRatio = config.width / (config.width + 85);
+      const widthLimit = Math.max(240, (innerHeight - 180) /
+        (.8 * canvasRatio * (config.height / config.width + .375)));
+      stage.style.setProperty('--bowling-width-limit', `${widthLimit}px`);
+      const visibleWidth = canvas.offsetWidth * .8;
+      stage.style.setProperty('--bowling-ball-size', `${visibleWidth * .21}px`);
+      stage.style.setProperty('--bowling-lane-height', `${visibleWidth * .375}px`);
       stage.style.setProperty('--bowling-shrink-gap', `${canvas.offsetHeight * .2}px`);
     }
   }
@@ -87,6 +97,9 @@
     canvas.dataset.bowling = 'false';
     canvas.style.cursor = '';
     stage.style.removeProperty('--bowling-shrink-gap');
+    stage.style.removeProperty('--bowling-width-limit');
+    stage.style.removeProperty('--bowling-ball-size');
+    stage.style.removeProperty('--bowling-lane-height');
     portraits().forEach(portrait => {
       portrait.disabled = false;
       delete portrait.dataset.bowlingRole;
@@ -127,6 +140,7 @@
       ball.disabled = true;
       hint.disabled = true;
       section.classList.add('is-bowling');
+      measure();
       const entrance = animate(ball, [{ opacity: 0, translate: '0 28px' }, { opacity: 1, translate: '0 0' }],
         { duration: reducedMotion.matches ? 1 : 600, easing: 'ease-out' });
       const controls = stage.querySelector('.msc-team-controls');
@@ -218,10 +232,17 @@
       if (generation !== current) return;
       cancelAnimationFrame(frameRequest);
       showFrame(5);
-      const hits = pins.map((portrait, index) => animate(portrait, [
-        { translate: '0 0', rotate: '0deg', opacity: 1 },
-        { translate: `${index % 2 ? 36 : -36}px 35px`, rotate: `${index % 2 ? 24 : -24}deg`, opacity: 0 }
-      ], { duration: reducedMotion.matches ? 100 : 450, easing: 'ease-out', fill: 'forwards' }));
+      const hits = pins.map((portrait, index) => {
+        portrait.dataset.bowlingRole = 'fallen';
+        const mirror = portrait.dataset.flip === 'true' ? 'scaleX(-1)' : 'scaleX(1)';
+        const lean = index % 2 ? 5 : -5;
+        return animate(portrait, [
+          { transform: `perspective(700px) rotateX(0deg) rotateZ(0deg) scaleY(1) ${mirror}`, opacity: 1, offset: 0 },
+          { transform: `perspective(700px) rotateX(-12deg) rotateZ(${lean / 2}deg) scaleY(1) ${mirror}`, opacity: 1, offset: .18 },
+          { transform: `perspective(700px) rotateX(83deg) rotateZ(${lean}deg) scaleY(.65) ${mirror}`, opacity: 1, offset: .8 },
+          { transform: `perspective(700px) rotateX(78deg) rotateZ(${lean}deg) scaleY(.65) ${mirror}`, opacity: 1, offset: 1 }
+        ], { duration: reducedMotion.matches ? 100 : 720, easing: 'ease-out', fill: 'forwards' });
+      });
       await Promise.all(hits.map(animation => animation.finished));
       if (generation !== current) return;
       ball.hidden = true;
