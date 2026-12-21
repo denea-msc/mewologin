@@ -9,7 +9,8 @@ window.MSC_TEAM = {
       "description": "Software Developer. Lee, a former Paratrooper, keeps our code fast enough to check in millions of your members.",
       "location": "",
       "image": "assets/team/t10.png",
-      "hoverImage": "assets/team/t10h.png"
+      "hoverImage": "assets/team/t10h.png",
+      "reactionImage": "assets/team/t10s.png"
     },
     {
       "id": "t0",
@@ -17,7 +18,8 @@ window.MSC_TEAM = {
       "description": "A senior center volunteer for over a decade, Eric leads the software development and loves seeing the latest tech being used at centers.",
       "location": "Cambridge, MA",
       "image": "assets/team/t0.png",
-      "hoverImage": "assets/team/t0h.png"
+      "hoverImage": "assets/team/t0h.png",
+      "reactionImage": "assets/team/t0s.png"
     },
     {
       "id": "t14",
@@ -25,7 +27,8 @@ window.MSC_TEAM = {
       "description": "",
       "location": "",
       "image": "assets/team/t14.png",
-      "hoverImage": "assets/team/t14h.png"
+      "hoverImage": "assets/team/t14h.png",
+      "reactionImage": "assets/team/t14s.png"
     },
     {
       "id": "t15",
@@ -33,7 +36,8 @@ window.MSC_TEAM = {
       "description": "Rides Master.",
       "location": "",
       "image": "assets/team/t15.png",
-      "hoverImage": "assets/team/t15h.png"
+      "hoverImage": "assets/team/t15h.png",
+      "reactionImage": "assets/team/t15s.png"
     },
     {
       "id": "t6",
@@ -41,7 +45,8 @@ window.MSC_TEAM = {
       "description": "Tech Support. Following a theme within the support team, Al helps you solve any problems with soothing vocal tones. He’s also really good at showing you shortcuts and tricks.",
       "location": "Seattle, WA",
       "image": "assets/team/t6.png",
-      "hoverImage": "assets/team/t6h.png"
+      "hoverImage": "assets/team/t6h.png",
+      "reactionImage": "assets/team/t6s.png"
     },
     {
       "id": "t12",
@@ -49,7 +54,8 @@ window.MSC_TEAM = {
       "description": "Master Coder.",
       "location": "",
       "image": "assets/team/t12.png",
-      "hoverImage": "assets/team/t12h.png"
+      "hoverImage": "assets/team/t12h.png",
+      "reactionImage": "assets/team/t12s.png"
     },
     {
       "id": "t18",
@@ -57,7 +63,8 @@ window.MSC_TEAM = {
       "description": "",
       "location": "",
       "image": "assets/team/t18.png",
-      "hoverImage": "assets/team/t18h.png"
+      "hoverImage": "assets/team/t18h.png",
+      "reactionImage": "assets/team/t18s.png"
     },
     {
       "id": "t11",
@@ -65,7 +72,8 @@ window.MSC_TEAM = {
       "description": "Customer Liaison.",
       "location": "",
       "image": "assets/team/t11.png",
-      "hoverImage": "assets/team/t11h.png"
+      "hoverImage": "assets/team/t11h.png",
+      "reactionImage": "assets/team/t11s.png"
     },
     {
       "id": "t16",
@@ -73,7 +81,8 @@ window.MSC_TEAM = {
       "description": "",
       "location": "",
       "image": "assets/team/t16.png",
-      "hoverImage": "assets/team/t16h.png"
+      "hoverImage": "assets/team/t16h.png",
+      "reactionImage": "assets/team/t16s.png"
     },
     {
       "id": "t21",
@@ -81,7 +90,8 @@ window.MSC_TEAM = {
       "description": "",
       "location": "",
       "image": "assets/team/t21.png",
-      "hoverImage": "assets/team/t21h.png"
+      "hoverImage": "assets/team/t21h.png",
+      "reactionImage": "assets/team/t21s.png"
     },
     {
       "id": "t13",
@@ -89,7 +99,8 @@ window.MSC_TEAM = {
       "description": "Technical Support Manager. Casey keeps the network running. You accidentally deleted half a year of Rides?! Relax, Casey can restore it for you, all while providing blankets and hot cocoa.",
       "location": "",
       "image": "assets/team/t13.png",
-      "hoverImage": "assets/team/t13h.png"
+      "hoverImage": "assets/team/t13h.png",
+      "reactionImage": "assets/team/t13s.png"
     },
     {
       "id": "t17",
@@ -97,7 +108,8 @@ window.MSC_TEAM = {
       "description": "",
       "location": "",
       "image": "assets/team/t17.png",
-      "hoverImage": "assets/team/t17h.png"
+      "hoverImage": "assets/team/t17h.png",
+      "reactionImage": "assets/team/t17s.png"
     },
     {
       "id": "t7",
@@ -105,7 +117,8 @@ window.MSC_TEAM = {
       "description": "Training & Support. Bill makes sure the system is working in your center the right way, all the time. He solves Hardware and Network problems and talks with your town tech support for you.",
       "location": "Manchester, NH",
       "image": "assets/team/t7.png",
-      "hoverImage": "assets/team/t7h.png"
+      "hoverImage": "assets/team/t7h.png",
+      "reactionImage": "assets/team/t7s.png"
     },
     {
       "id": "t5",
@@ -113,7 +126,8 @@ window.MSC_TEAM = {
       "description": "Design & Support. Ben builds the scaffolding for new features while supporting the myriad of different types of senior centers; all while juggling.",
       "location": "Chicago, IL",
       "image": "assets/team/t5.png",
-      "hoverImage": "assets/team/t5h.png"
+      "hoverImage": "assets/team/t5h.png",
+      "reactionImage": "assets/team/t5s.png"
     },
     {
       "id": "t19",
@@ -121,7 +135,8 @@ window.MSC_TEAM = {
       "description": "",
       "location": "",
       "image": "assets/team/t19.png",
-      "hoverImage": "assets/team/t19h.png"
+      "hoverImage": "assets/team/t19h.png",
+      "reactionImage": "assets/team/t19s.png"
     },
     {
       "id": "t9",
@@ -129,7 +144,8 @@ window.MSC_TEAM = {
       "description": "Design & Support.",
       "location": "",
       "image": "assets/team/t9.png",
-      "hoverImage": "assets/team/t9h.png"
+      "hoverImage": "assets/team/t9h.png",
+      "reactionImage": "assets/team/t9s.png"
     },
     {
       "id": "t20",
@@ -137,7 +153,8 @@ window.MSC_TEAM = {
       "description": "",
       "location": "",
       "image": "assets/team/t20.png",
-      "hoverImage": "assets/team/t20h.png"
+      "hoverImage": "assets/team/t20h.png",
+      "reactionImage": "assets/team/t20s.png"
     },
     {
       "id": "t1",
@@ -145,7 +162,8 @@ window.MSC_TEAM = {
       "description": "Director of Sponsorships. Ann Marie finds local sponsors and partnership opportunities for Senior Centers so their busy Directors can focus on what's really important.",
       "location": "Milwaukee, WI",
       "image": "assets/team/t1.png",
-      "hoverImage": "assets/team/t1h.png"
+      "hoverImage": "assets/team/t1h.png",
+      "reactionImage": "assets/team/t1s.png"
     },
     {
       "id": "t3",
@@ -153,7 +171,8 @@ window.MSC_TEAM = {
       "description": "Director of Sales. As a former Director at a premiere Intergenerational Center, Jeff can relate. Jeff helps find resources for Centers so you can get our Software quickly and easily.",
       "location": "San Francisco, CA",
       "image": "assets/team/t3.png",
-      "hoverImage": "assets/team/t3h.png"
+      "hoverImage": "assets/team/t3h.png",
+      "reactionImage": "assets/team/t3s.png"
     },
     {
       "id": "t8",
@@ -161,7 +180,8 @@ window.MSC_TEAM = {
       "description": "",
       "location": "",
       "image": "assets/team/t8.png",
-      "hoverImage": "assets/team/t8h.png"
+      "hoverImage": "assets/team/t8h.png",
+      "reactionImage": "assets/team/t8s.png"
     },
     {
       "id": "t4",
@@ -169,7 +189,8 @@ window.MSC_TEAM = {
       "description": "Director of Operations. Tina talks the language of Senior Center fiscal budgets, helping Senior Centers find local grants and funding. She's the first person you'll talk to when getting setup.",
       "location": "Boston, MA",
       "image": "assets/team/t4.png",
-      "hoverImage": "assets/team/t4h.png"
+      "hoverImage": "assets/team/t4h.png",
+      "reactionImage": "assets/team/t4s.png"
     },
     {
       "id": "t2",
@@ -178,7 +199,8 @@ window.MSC_TEAM = {
       "location": "Boston, MA",
       "image": "assets/team/t2.png",
       "hoverImage": "assets/team/t2h.png",
-      "flip": true
+      "flip": true,
+      "reactionImage": "assets/team/t2s.png"
     }
   ],
   "slots": [

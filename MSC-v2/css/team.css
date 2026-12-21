@@ -47,6 +47,10 @@
 }
 .msc-team-member.is-active { translate: 0 -3px; }
 .msc-team-hover { opacity: 0; }
+.msc-team-reaction { opacity: 0; }
+.msc-team-member[data-bowling-reaction="s"] .msc-team-default,
+.msc-team-member[data-bowling-reaction="s"] .msc-team-hover { opacity: 0; }
+.msc-team-member[data-bowling-reaction="s"] .msc-team-reaction { opacity: 1; }
 .msc-team-member.is-active .msc-team-default { opacity: 0; }
 .msc-team-member.is-active .msc-team-hover { opacity: 1; }
 .msc-team-member:focus-visible {

@@ -42,7 +42,29 @@
   let frameRequest = 0;
   let animations = [];
   let loading;
+  const peopleById = new Map(window.MSC_TEAM.members.map(person => [person.id, person]));
   const portraits = () => [...canvas.querySelectorAll('.msc-team-member')];
+  function clearReactions() {
+    portraits().forEach(portrait => { delete portrait.dataset.bowlingReaction; });
+  }
+  function react(portrait) {
+    if (portrait) portrait.dataset.bowlingReaction = 's';
+  }
+  function prepareReactions() {
+    return Promise.all(portraits().map(portrait => {
+      let reaction = portrait.querySelector('.msc-team-reaction');
+      if (!reaction) {
+        reaction = new Image();
+        reaction.className = 'msc-team-reaction';
+        reaction.alt = '';
+        reaction.draggable = false;
+        portrait.append(reaction);
+      }
+      const person = peopleById.get(portrait.dataset.member);
+      reaction.src = person.reactionImage;
+      return reaction.decode();
+    }));
+  }
   const announce = text => { if (status) status.textContent = text; };
   function setState(value) {
     state = value;
@@ -81,6 +103,7 @@
 
   function resetRound() {
     cancelAnimations();
+    clearReactions();
     ball.style.removeProperty('translate');
     portraits().forEach(portrait => { delete portrait.dataset.bowlingRole; });
     showFrame(0);
@@ -94,6 +117,7 @@
   function exit() {
     generation++;
     cancelAnimations();
+    clearReactions();
     ball.style.removeProperty('translate');
     setState('off');
     section.classList.remove('is-bowling');
@@ -126,14 +150,14 @@
     if (shuffle) shuffle.disabled = true;
     // Load these six assets only when the game is opened, not on page load.
     if (!loading) {
-      frames.forEach((image, index) => { image.src = `assets/bowling/ball-${index + 1}.png`; });
+      frames.forEach((image, index) => { image.src = `assets/team/bowling/ball-${index + 1}.png`; });
       loading = Promise.all(frames.map(image => image.decode())).catch(error => {
         loading = null;
         throw error;
       });
     }
     try {
-      await loading;
+      await Promise.all([loading, prepareReactions()]);
       if (generation !== current) return;
       toggle.removeAttribute('aria-busy');
       resetRound();
@@ -239,8 +263,22 @@
     const startX = ballBounds.left + ballBounds.width / 2;
     const startY = ballBounds.top + ballBounds.height / 2;
     const path = makeRollPath({ x: startX, y: startY }, pins, bounds);
-    const duration = reducedMotion.matches ? 250 : 2700;
-    all.forEach((portrait, index) => {
+    const escapees = all.filter(portrait => !pinSet.has(portrait));
+    const lateRunner = escapees[Math.floor(Math.random() * escapees.length)];
+    const earlyGoneAt = escapees.length > 1 ? 1000 : 0;
+    const lateStartsAt = earlyGoneAt + 250;
+    const allGoneAt = lateRunner ? lateStartsAt + 1000 : 0;
+    const pinsReactAt = allGoneAt + 1000;
+    const timeScale = reducedMotion.matches ? .1 : 1;
+    const duration = Math.max(4000, pinsReactAt + 650) * timeScale;
+    function updateReactions(elapsed) {
+      escapees.forEach(portrait => {
+        if (portrait !== lateRunner || elapsed >= earlyGoneAt) react(portrait);
+      });
+      if (elapsed >= pinsReactAt) pins.forEach(react);
+    }
+    updateReactions(0);
+    all.forEach(portrait => {
       portrait.dataset.bowlingRole = pinSet.has(portrait) ? 'pin' : 'escape';
       if (pinSet.has(portrait)) return;
       const rect = portrait.getBoundingClientRect();
@@ -248,13 +286,14 @@
       animate(portrait, [
         { translate: '0 0', opacity: 1, rotate: '0deg' },
         { translate: `${side * (bounds.width * .65 + rect.width)}px -12px`, opacity: 0, rotate: `${side * 9}deg` }
-      ], { duration: reducedMotion.matches ? 150 : 880, delay: reducedMotion.matches ? 0 : (index % 5) * 24,
+      ], { duration: 1000 * timeScale, delay: portrait === lateRunner ? lateStartsAt * timeScale : 0,
         easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
     });
     const motion = animate(ball, path.keyframes, { duration, easing: 'linear', fill: 'forwards' });
     function updateFrame() {
       if (generation !== current) return;
       const progress = Math.min(1, Number(motion.currentTime || 0) / duration);
+      updateReactions(Number(motion.currentTime || 0) / timeScale);
       showFrame(Math.min(5, Math.floor(progress * 6)));
       if (progress < 1) frameRequest = requestAnimationFrame(updateFrame);
     }
@@ -265,6 +304,7 @@
       if (generation !== current) return;
       cancelAnimationFrame(frameRequest);
       showFrame(5);
+      updateReactions(duration / timeScale);
       // Contact produces a short chain reaction, not a route between individual faces.
       const orderedPins = [...pins].sort((a, b) => {
         const distance = portrait => {

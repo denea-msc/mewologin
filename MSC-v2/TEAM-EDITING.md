@@ -3,7 +3,7 @@
 The initial layout matches Figma node 1405:49, with origin (213, 9518) and a 1549 × 789.012 canvas.
 
 Edit `js/team-data.js`:
-- `members` contains each person’s id, name, description, location, default image and hover image. Mirroring travels with the person. Both portrait states use bottom-aligned contain sizing: the complete image fits each slot without cropping or stretching.
+- `members` contains each person’s id, name, description, location, default image, hover image and reactionImage (the S version). Mirroring travels with the person. Both portrait states use bottom-aligned contain sizing: the complete image fits each slot without cropping or stretching.
 - `slots` contains each fixed position’s id, initial memberId, x, y, width, height, layer and optional corner radius. Larger layer values appear in front.
 - Add or remove a person and their corresponding slot together. Keep each initial memberId unique.
 
@@ -21,12 +21,26 @@ Bowling opens the collage at 101.2% scale with a bottom-centered ball. The ball 
 
 In `js/team-data.js`, `bowling.escapeRatio` controls the proportion who run away. Leave `bowling.hitIds` as `[]` for a random cluster of neighbouring portraits each round. To choose exactly who gets hit, set it to member IDs such as `["t0", "t20"]`. This uses identities, so it also works after shuffling.
 
-The six original images are `assets/bowling/ball-1.png` through `ball-6.png`. They load only when Bowling is opened. Motion is shortened when reduced motion is enabled.
+The six original images are `assets/team/bowling/ball-1.png` through `ball-6.png`. They load only when Bowling is opened. Motion is shortened when reduced motion is enabled.
 
 Bowling proportions follow the supplied reference: the visible ball is roughly 19% of the team width, with an approach gap around 17%. The play area scales to fit the viewport; mobile keeps enough room for the roll prompt.
 
-The roll lasts 2.7 seconds, uses the original six-step curved hook aimed at the bounding center of the remaining group, and crossfades the six supplied frames. Default remaining pins are selected randomly from the tightest neighbourhoods in the current shuffled layout; each group stays within 15% of the smallest available cluster diameter. Falls begin only at group impact, staggered by 20ms each (80ms across five people). Bowling portraits are another 15% larger than the previous 88% presentation (now 101.2%); the ball retains its previous size.
+The roll lasts 4 seconds, uses the original six-step curved hook aimed at the bounding center of the remaining group, and crossfades the six supplied frames. Default remaining pins are selected randomly from the tightest neighbourhoods in the current shuffled layout; each group stays within 15% of the smallest available cluster diameter. Falls begin only at group impact, staggered by 20ms each (80ms across five people). Bowling portraits are another 15% larger than the previous 88% presentation (now 101.2%); the ball retains its previous size.
 
 The roll prompt sits 15px lower than before and bounces upward by 10px with a slight wobble over a lively 1.1-second loop. Reduced-motion settings disable this hint animation. The approach area adapts to viewport height to keep the enlarged team and ball usable.
 
 The final ball scale is 0.391 (15% larger than its former 0.34 impact size). While ready, the ball sways 5px left and right in a 1.8-second loop. Clicking freezes the current lateral offset before rolling, avoiding a sideways snap; replay and exit clear that offset. Reduced motion disables both idle animations.
+
+
+## S portrait reaction sequence
+
+All three portrait states live in `assets/team`: tN.png (default), tNh.png (hover), and tNs.png (reaction). `reactionImage` in each member record selects the S file. Bowling loads and decodes these images before the round; they follow person identities after Shuffle.
+
+Normal timing from clicking Roll:
+- 0–1s: all escaping people except one random late runner show S while fading sideways.
+- 1s: the late runner changes to S, waits 0.25s, then runs sideways for 1s.
+- 2.25s: every runner is gone.
+- 3.25s: after one additional second, the remaining cluster changes to S.
+- 4s: the ball hits the cluster center. The group keeps S while falling flat.
+
+Replay and Exit restore default portrait states. Reduced-motion mode shortens these intervals proportionally. Ball frames are nested inside `assets/team/bowling`; the former sibling `assets/bowling` directory is removed.
