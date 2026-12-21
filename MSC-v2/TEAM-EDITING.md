@@ -14,3 +14,11 @@ Images are local originals from Downloads/team, with tN.png and tNh.png pairs. F
 Hover lifts a portrait by 3 screen pixels without enlarging it or changing its layer. Other portraits receive a 10% white tint. Subtle 0.2px edge smoothing remains applied to both portrait states. Details panels use 20px names and 16px body text, with a 320px maximum width and a 6px portrait gap where space permits.
 
 `js/team-masks.js` stores alpha hit masks for all 22 default portraits. Regenerate these when changing default PNGs so transparent corners remain pass-through targets.
+
+## Bowling
+
+Bowling opens the collage at 80% scale with a bottom-centered ball. The ball and its prompt both start the six-frame curved roll. About 75% of the team (17 of 22) run to their nearest side in one second; the random remaining people fall at impact. Roll again resets the round; Exit bowling or Escape restores the regular collage and Shuffle.
+
+In `js/team-data.js`, `bowling.escapeRatio` controls the proportion who run away. Leave `bowling.hitIds` as `[]` for a random remaining group each round. To choose exactly who gets hit, set it to member IDs such as `["t0", "t20"]`. This uses identities, so it also works after shuffling.
+
+The six original images are `assets/bowling/ball-1.png` through `ball-6.png`. They load only when Bowling is opened. Motion is shortened when reduced motion is enabled.

@@ -85,7 +85,7 @@
   }));
   members.forEach((member, index) => { member.button.dataset.slot = String(index); });
   shuffle?.addEventListener('click', async () => {
-    if (shuffle.disabled || members.length < 2) return;
+    if (shuffle.disabled || canvas.dataset.bowling === 'true' || members.length < 2) return;
     shuffle.disabled = true;
     try {
       // Decode before swapping so both states are ready without flashing.
@@ -227,6 +227,7 @@
   }
 
   function show(member) {
+    if (canvas.dataset.bowling === 'true') return;
     if (!member) { hide(); return; }
     if (active === member) return;
     hide();
@@ -266,7 +267,9 @@
     panel.setAttribute('aria-hidden', 'true');
   }
 
+  canvas.addEventListener('msc:bowling', hide);
   canvas.addEventListener('pointermove', event => {
+    if (canvas.dataset.bowling === 'true') return;
     if (event.pointerType === 'touch') return;
     const member = pick(event.clientX, event.clientY);
     canvas.style.cursor = member ? 'pointer' : '';

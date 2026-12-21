@@ -121,7 +121,7 @@
 
 
 /* Shuffle swaps people; the collage slots retain their geometry. */
-.msc-team-controls { display: flex; justify-content: center; margin-top: 16px; }
+.msc-team-controls { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
 .msc-team-shuffle {
   padding: 7px 14px;
   border: 1px solid var(--border-gray, #E9E9E9);
@@ -135,3 +135,54 @@
 .msc-team-shuffle:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 .msc-team-shuffle:disabled { cursor: wait; }
 .msc-team-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Bowling: the existing collage becomes the pins; no extra game screen. */
+.msc-team-stage { position: relative; }
+.msc-team-composite {
+  transform-origin: center top;
+  transition: transform 600ms cubic-bezier(.22,1,.36,1), margin-bottom 600ms;
+}
+.msc-team-section.is-bowling { overflow: clip; }
+.is-bowling .msc-team-composite {
+  transform: scale(.8);
+  margin-bottom: calc(-1 * var(--bowling-shrink-gap, 0px));
+}
+.msc-bowling-lane { position: relative; height: clamp(180px, 25vh, 250px); }
+.msc-bowling-lane[hidden], .msc-bowling-lane [hidden] { display: none; }
+.msc-bowling-ball {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% - clamp(40px, 4.5vw, 66px));
+  bottom: 12px;
+  width: clamp(80px, 9vw, 132px);
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  transform-origin: center;
+}
+.msc-bowling-ball img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.msc-bowling-ball:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; border-radius: 50%; }
+.msc-bowling-ball:disabled { cursor: default; }
+.msc-bowling-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(clamp(80px, 9vw, 132px) + 30px);
+  transform: translateX(-50%);
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--black);
+  color: white;
+  font: 500 14px / 20px 'Lato', sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.msc-bowling-hint::after { content: ''; position: absolute; left: calc(50% - 5px); top: 100%; border: 5px solid transparent; border-top-color: var(--black); }
+.msc-bowling-hint:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.msc-bowling-replay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+@media (prefers-reduced-motion: reduce) {
+  .msc-team-composite { transition: none; }
+}

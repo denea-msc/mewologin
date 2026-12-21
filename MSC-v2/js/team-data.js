@@ -382,5 +382,9 @@ window.MSC_TEAM = {
       "height": 398.012,
       "layer": 21
     }
-  ]
+  ],
+  "bowling": {
+    "escapeRatio": 0.75,
+    "hitIds": []
+  }
 };
