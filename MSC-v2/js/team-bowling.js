@@ -81,6 +81,7 @@
 
   function resetRound() {
     cancelAnimations();
+    ball.style.removeProperty('translate');
     portraits().forEach(portrait => { delete portrait.dataset.bowlingRole; });
     showFrame(0);
     ball.disabled = false;
@@ -93,6 +94,7 @@
   function exit() {
     generation++;
     cancelAnimations();
+    ball.style.removeProperty('translate');
     setState('off');
     section.classList.remove('is-bowling');
     canvas.dataset.bowling = 'false';
@@ -213,7 +215,7 @@
     const points = [
       [0, 0, 1], [endX * .1 + hook * .45, endY * .2, .88],
       [endX * .3 + hook, endY * .4, .75], [endX * .55 + hook * .8, endY * .6, .62],
-      [endX * .8 + hook * .35, endY * .8, .48], [endX, endY, .34]
+      [endX * .8 + hook * .35, endY * .8, .48], [endX, endY, .391]
     ];
     return { center, keyframes: points.map(([x, y, scale], index) => ({
       transform: `translate(${x}px, ${y}px) scale(${scale})`, offset: index / 5
@@ -224,6 +226,8 @@
     if (state !== 'ready') return;
     const current = ++generation;
     cancelAnimations();
+    // Preserve the idle sway position so clicking never snaps the ball sideways.
+    ball.style.translate = getComputedStyle(ball).translate;
     setState('rolling');
     ball.disabled = true;
     hint.hidden = true;

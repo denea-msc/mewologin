@@ -27,4 +27,6 @@ Bowling proportions follow the supplied reference: the visible ball is roughly 1
 
 The roll lasts 2.7 seconds, uses the original six-step curved hook aimed at the bounding center of the remaining group, and crossfades the six supplied frames. Default remaining pins are selected randomly from the tightest neighbourhoods in the current shuffled layout; each group stays within 15% of the smallest available cluster diameter. Falls begin only at group impact, staggered by 20ms each (80ms across five people). Bowling portraits are another 15% larger than the previous 88% presentation (now 101.2%); the ball retains its previous size.
 
-The roll prompt sits 15px lower than before and bounces upward by 7px with a slight wobble over a lively 1.2-second loop. Reduced-motion settings disable this hint animation. The approach area adapts to viewport height to keep the enlarged team and ball usable.
+The roll prompt sits 15px lower than before and bounces upward by 10px with a slight wobble over a lively 1.1-second loop. Reduced-motion settings disable this hint animation. The approach area adapts to viewport height to keep the enlarged team and ball usable.
+
+The final ball scale is 0.391 (15% larger than its former 0.34 impact size). While ready, the ball sways 5px left and right in a 1.8-second loop. Clicking freezes the current lateral offset before rolling, avoiding a sideways snap; replay and exit clear that offset. Reduced motion disables both idle animations.

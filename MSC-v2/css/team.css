@@ -179,7 +179,7 @@
   background: var(--black);
   color: white;
   font: 500 14px / 20px 'Lato', sans-serif;
-  animation: msc-bowling-hint-bob 1.2s ease-in-out infinite;
+  animation: msc-bowling-hint-bob 1.1s ease-in-out infinite;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -196,10 +196,19 @@
 
 @keyframes msc-bowling-hint-bob {
   0%, 100% { transform: translate(-50%, 0) rotate(0deg); }
-  30% { transform: translate(-50%, -7px) rotate(-1deg); }
-  55% { transform: translate(-50%, 1px) rotate(.75deg); }
-  78% { transform: translate(-50%, -3px) rotate(-.3deg); }
+  30% { transform: translate(-50%, -10px) rotate(-1.5deg); }
+  55% { transform: translate(-50%, 2px) rotate(1deg); }
+  78% { transform: translate(-50%, -4px) rotate(-.5deg); }
+}
+.msc-team-section[data-bowling-state="ready"] .msc-bowling-ball {
+  animation: msc-bowling-ball-sway 1.8s ease-in-out infinite;
+}
+@keyframes msc-bowling-ball-sway {
+  0%, 100% { translate: 0 0; }
+  25% { translate: 5px 0; }
+  75% { translate: -5px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .msc-bowling-hint { animation: none; }
+  .msc-bowling-hint,
+  .msc-team-section[data-bowling-state="ready"] .msc-bowling-ball { animation: none; }
 }
